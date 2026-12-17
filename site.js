@@ -1,9 +1,9 @@
 const $=q=>document.querySelector(q);
 $('.menu').onclick=e=>e.currentTarget.setAttribute('aria-expanded',$('nav').classList.toggle('open'));
 const slides=[
- ['hero','Building Zimbabwe’s','infrastructure.','Civil engineering, construction and surveying for roads, water systems and buildings across Zimbabwe.'],
- ['photo0','Surveying for','construction.','Map site levels, establish boundaries and set out foundations before construction begins.'],
- ['photo1','From foundations','to handover.','Building and project management for homes, commercial spaces and industrial facilities.']
+ ['steel-construction','Built with purpose.','Made to last.','Civil engineering, construction and surveying, grounded in real work across Zimbabwe.'],
+ ['concrete-overview','Strong foundations.','Every detail.','Explore concrete and structural work from the first pour to the finishing touches.'],
+ ['residential-finish','Spaces to live.','Structures to trust.','Building and project management for homes, commercial spaces and industrial facilities.']
 ];
 
 const all=q=>[...document.querySelectorAll(q)];
@@ -66,7 +66,7 @@ if($('.hero')){
 }
 const dialog=$('dialog');
 if(dialog){
- const photos=all('.photo'),groups=[1,2,3,4,1,1];
+ const photos=all('.photo');
  let selected;
  function display(photo){
  selected=photo;
@@ -77,9 +77,9 @@ if(dialog){
  const visible=photos.filter(p=>!p.hidden);
  display(visible[(visible.indexOf(selected)+n+visible.length)%visible.length])
  }
- all('.filters button').forEach((b,i)=>b.onclick=()=>{
- all('.filters button').forEach(el=>el.setAttribute('aria-pressed',el===b));
- photos.forEach((p,j)=>p.hidden=i!==0&&groups[j]!==i);
+ all('.filters button').forEach(b=>b.onclick=()=>{
+ all('.filters button').forEach(el=>el.setAttribute('aria-pressed',el===b?'true':'false'));
+ photos.forEach(p=>p.hidden=b.dataset.filter!=='All'&&p.dataset.category!==b.dataset.filter);
  $('.browse').hidden=photos.filter(p=>!p.hidden).length<2
  });
  photos.forEach(p=>p.onclick=()=>{display(p);dialog.showModal()});
